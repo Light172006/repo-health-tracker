@@ -64,7 +64,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
   - **Done when:** `alembic upgrade head` runs without error against PostgreSQL, creating `repos`, `snapshots`, and `sync_runs` tables with indexes.
   - **Commit message:** `feat: configure alembic and add initial schema migration`
 
-- [ ] **Step 10: Pydantic schemas for repo validation and pagination**
+- [x] **Step 10: Pydantic schemas for repo validation and pagination**
   - **Goal:** Define request/response schemas for repositories with owner/name format validation and query pagination parameters.
   - **Files:** `app/schemas.py`
   - **Done when:** `python -c "from app.schemas import RepoCreate; RepoCreate(owner='octocat', name='Hello-World')"` succeeds and invalid characters or lengths raise `ValidationError`.
