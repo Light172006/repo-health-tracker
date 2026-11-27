@@ -132,7 +132,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
   - **Done when:** `python -c "from app.repositories.sync_run_repository import SyncRunRepository"` succeeds.
   - **Commit message:** `feat: implement sync run repository for tracking bulk syncs`
 
-- [ ] **Step 20: Bulk sync service and `POST /sync` endpoint**
+- [x] **Step 20: Bulk sync service and `POST /sync` endpoint**
   - **Goal:** Implement `POST /sync` orchestrating concurrent GitHub fetches bounded by `asyncio.Semaphore(SYNC_CONCURRENCY)` and sequential DB writes with per-repo result reporting.
   - **Files:** `app/services/sync_service.py`, `app/routers/sync.py`, `tests/api/test_bulk_sync.py`
   - **Done when:** `pytest tests/api/test_bulk_sync.py` passes (verifying bounded concurrency, partial failures recorded without failing the request, and `sync_runs` tracking).

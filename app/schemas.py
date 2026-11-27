@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -65,3 +65,19 @@ class RepoListResponse(BaseModel):
     total: NonNegativeInt
     limit: Annotated[int, Field(ge=1, le=100)]
     offset: NonNegativeInt
+
+
+class BulkSyncRepoResult(BaseModel):
+    repo_id: Annotated[int, Field(gt=0)]
+    owner: Annotated[str, Field(min_length=1, max_length=100)]
+    name: Annotated[str, Field(min_length=1, max_length=100)]
+    status: Literal["ok", "failed"]
+    snapshot_id: Annotated[int, Field(gt=0)] | None = None
+    error: str | None = None
+
+
+class BulkSyncResponse(BaseModel):
+    sync_run_id: Annotated[int, Field(gt=0)]
+    repos_ok: NonNegativeInt
+    repos_failed: NonNegativeInt
+    results: list[BulkSyncRepoResult]

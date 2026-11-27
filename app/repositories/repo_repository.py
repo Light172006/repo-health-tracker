@@ -39,6 +39,10 @@ class RepoRepository:
         items_result = await self.session.execute(stmt)
         return list(items_result.scalars().all()), total
 
+    async def list_all(self) -> list[Repo]:
+        result = await self.session.execute(select(Repo).order_by(Repo.id))
+        return list(result.scalars().all())
+
     async def delete(self, repo: Repo) -> None:
         await self.session.delete(repo)
         await self.session.flush()
