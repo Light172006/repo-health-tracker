@@ -70,7 +70,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
   - **Done when:** `python -c "from app.schemas import RepoCreate; RepoCreate(owner='octocat', name='Hello-World')"` succeeds and invalid characters or lengths raise `ValidationError`.
   - **Commit message:** `feat: add pydantic schemas for repo validation and pagination`
 
-- [ ] **Step 11: Repository layer for repo database operations**
+- [x] **Step 11: Repository layer for repo database operations**
   - **Goal:** Implement `RepoRepository` to encapsulate database queries for `repos` (get by id, get by owner/name lower, get by github_id, insert, list, delete).
   - **Files:** `app/repositories/repo_repository.py`, `tests/api/test_repo_repository.py`
   - **Done when:** `pytest tests/api/test_repo_repository.py` passes against the test database.
