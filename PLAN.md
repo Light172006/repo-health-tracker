@@ -86,7 +86,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
 
 ## Phase 3: Day 3 - GitHub Client, `POST /repos` Verification, Single-Repo Sync, Error Mapping
 
-- [ ] **Step 13: GitHub client exceptions and HTTP client core**
+- [x] **Step 13: GitHub client exceptions and HTTP client core**
   - **Goal:** Implement `GitHubClient` using `httpx.AsyncClient` with custom exceptions, headers, timeout, redirect following, rate limit detection, and one-retry with backoff on 5xx/network errors.
   - **Files:** `app/github/client.py`
   - **Done when:** `python -c "from app.github.client import GitHubClient, GitHubNotFound"` succeeds.
