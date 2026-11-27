@@ -150,7 +150,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
   - **Done when:** `pytest tests/unit/test_trend_service.py` passes.
   - **Commit message:** `test: add comprehensive unit tests for trend and health score calculations`
 
-- [ ] **Step 23: Trend endpoint (`GET /repos/{id}/trend`)**
+- [x] **Step 23: Trend endpoint (`GET /repos/{id}/trend`)**
   - **Goal:** Implement `GET /repos/{id}/trend?days=N` with days validation (1-365, default 30), snapshot window retrieval, and score formatting.
   - **Files:** `app/routers/repos.py`, `tests/api/test_trend_api.py`
   - **Done when:** `pytest tests/api/test_trend_api.py` passes (testing 200 with deltas and score, 200 with `insufficient_data: true`, 404 for missing repo, 422 for invalid days).

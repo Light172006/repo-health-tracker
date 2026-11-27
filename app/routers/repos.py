@@ -12,6 +12,7 @@ from app.schemas import (
     RepoListResponse,
     RepoResponse,
     SnapshotResponse,
+    TrendResponse,
 )
 from app.services.repo_service import RepoService
 
@@ -66,3 +67,12 @@ async def delete_repo(
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> None:
     await RepoService(session).delete_repo(repo_id)
+
+
+@router.get("/{repo_id}/trend", response_model=TrendResponse)
+async def get_repo_trend(
+    repo_id: int,
+    session: Annotated[AsyncSession, Depends(get_session)],
+    days: Annotated[int, Query(ge=1, le=365)] = 30,
+) -> TrendResponse:
+    return await RepoService(session).get_trend(repo_id=repo_id, days=days)
