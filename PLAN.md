@@ -160,7 +160,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
 
 ## Phase 5: Day 5 - Tests, Lint, Type Checks, CI
 
-- [ ] **Step 24: Comprehensive error matrix test suite**
+- [x] **Step 24: Comprehensive error matrix test suite**
   - **Goal:** Write automated integration tests covering every single row in ARCHITECTURE.md section 9 error mapping table and verify uniform error payload shape.
   - **Files:** `tests/api/test_error_matrix.py`
   - **Done when:** `pytest tests/api/test_error_matrix.py` passes against all 9 error conditions.
