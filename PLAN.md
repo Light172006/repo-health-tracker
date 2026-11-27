@@ -204,7 +204,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
 
 ## Phase 7: Day 7 - README, Diff Review Notes, Explain-it Walkthrough, Documented AI Failure
 
-- [ ] **Step 30: AI failure documentation**
+- [x] **Step 30: AI failure documentation**
   - **Goal:** Document the real AI failure encountered during the project (what happened, how it was caught, how it was fixed) following the capstone requirement.
   - **Files:** `AI_FAILURE.md`
   - **Done when:** `AI_FAILURE.md` contains an honest, detailed incident report conforming to capstone criteria.
