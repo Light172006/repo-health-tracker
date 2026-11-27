@@ -30,7 +30,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
   - **Done when:** `python -c "from app.logging_config import setup_logging; setup_logging('INFO')"` runs cleanly and emits standard log output to stdout.
   - **Commit message:** `feat: configure application logging`
 
-- [ ] **Step 5: Database engine and session dependency**
+- [x] **Step 5: Database engine and session dependency**
   - **Goal:** Create the async SQLAlchemy engine, `async_sessionmaker`, and the `get_session` FastAPI dependency.
   - **Files:** `app/db.py`
   - **Done when:** `python -c "from app.db import get_engine, get_session_maker; assert get_engine() is not None"` succeeds.
