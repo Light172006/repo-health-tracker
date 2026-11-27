@@ -42,7 +42,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
   - **Done when:** `python -c "from app.errors import ErrorResponse, RepoNotFound; assert RepoNotFound.code == 'repo_not_found'"` succeeds.
   - **Commit message:** `feat: add domain exceptions and error response schema`
 
-- [ ] **Step 7: FastAPI app factory, lifespan, and `/health` endpoint**
+- [x] **Step 7: FastAPI app factory, lifespan, and `/health` endpoint**
   - **Goal:** Build the FastAPI application with registered exception handlers, database connection lifespan management, and the `GET /health` endpoint.
   - **Files:** `app/main.py`, `app/routers/health.py`, `tests/api/test_health.py`
   - **Done when:** `pytest tests/api/test_health.py` passes (returns 200 when database is reachable, 503 `database_unavailable` when unreachable).
