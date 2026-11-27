@@ -194,7 +194,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
   - **Done when:** `bash scripts/smoke.sh http://localhost:8000` runs successfully against a local or test instance.
   - **Commit message:** `chore: add automated curl smoke test script`
 
-- [ ] **Step 29: Public deployment setup and live verification**
+- [x] **Step 29: Public deployment setup and live verification**
   - **Goal:** Document deployment steps for the chosen public hosting platform (e.g. Render/Fly.io/Koyeb/Railway), deploy the service, and verify live endpoints with `scripts/smoke.sh`.
   - **Files:** `DEPLOYMENT.md`
   - **Done when:** `bash scripts/smoke.sh <PUBLIC_URL>` exits with code 0 against the live deployment and `/docs` loads in the browser.
