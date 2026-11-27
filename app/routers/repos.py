@@ -4,7 +4,10 @@ from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db import get_session
+from app.dependencies import get_github_client
+from app.github.client import GitHubClient
 from app.schemas import (
+    RepoCreate,
     RepoDetailResponse,
     RepoListResponse,
     RepoResponse,
@@ -13,6 +16,20 @@ from app.schemas import (
 from app.services.repo_service import RepoService
 
 router = APIRouter(prefix="/repos", tags=["repos"])
+
+
+@router.post("", response_model=RepoResponse, status_code=status.HTTP_201_CREATED)
+async def create_repo(
+    payload: RepoCreate,
+    session: Annotated[AsyncSession, Depends(get_session)],
+    github_client: Annotated[GitHubClient, Depends(get_github_client)],
+) -> RepoResponse:
+    repo = await RepoService(session).register_repo(
+        owner=payload.owner,
+        name=payload.name,
+        github_client=github_client,
+    )
+    return RepoResponse.model_validate(repo)
 
 
 @router.get("", response_model=RepoListResponse)

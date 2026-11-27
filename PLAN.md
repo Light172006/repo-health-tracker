@@ -104,7 +104,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
   - **Done when:** Application starts up and shuts down cleanly, providing a functional `GitHubClient` dependency to routes.
   - **Commit message:** `feat: integrate github client into app lifespan and dependencies`
 
-- [ ] **Step 16: Repo registration endpoint (`POST /repos`) with GitHub verification**
+- [x] **Step 16: Repo registration endpoint (`POST /repos`) with GitHub verification**
   - **Goal:** Implement `POST /repos` to verify repo existence on GitHub, prevent duplicates by github_id/case-insensitive name, and persist canonical casing.
   - **Files:** `app/services/repo_service.py`, `app/routers/repos.py`, `tests/api/test_repos_create.py`
   - **Done when:** `pytest tests/api/test_repos_create.py` passes (testing 201 created with canonical casing, 404 repo not on GitHub, 409 duplicate repo, 422 invalid input).
