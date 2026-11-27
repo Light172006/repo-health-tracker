@@ -172,7 +172,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
   - **Done when:** `ruff check .` and `mypy app` run with 0 errors and 0 warnings.
   - **Commit message:** `chore: configure ruff and mypy quality gates`
 
-- [ ] **Step 26: GitHub Actions CI workflow**
+- [x] **Step 26: GitHub Actions CI workflow**
   - **Goal:** Create a GitHub Actions workflow that provisions PostgreSQL 16, runs migrations, executes ruff, mypy, and pytest on every push and pull request.
   - **Files:** `.github/workflows/ci.yml`
   - **Done when:** A push or `act` / local workflow validation verifies `.github/workflows/ci.yml` syntax and job definitions.
