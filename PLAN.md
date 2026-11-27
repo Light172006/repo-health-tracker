@@ -116,7 +116,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
   - **Done when:** `pytest tests/api/test_snapshot_repository.py` passes against PostgreSQL.
   - **Commit message:** `feat: implement snapshot repository for database operations`
 
-- [ ] **Step 18: Single-repo sync endpoint (`POST /repos/{id}/sync`)**
+- [x] **Step 18: Single-repo sync endpoint (`POST /repos/{id}/sync`)**
   - **Goal:** Implement `POST /repos/{id}/sync` to fetch current stats from GitHub, store snapshot with issues-only calculation, update `last_synced_at`, and return 201.
   - **Files:** `app/services/sync_service.py`, `app/routers/sync.py`, `tests/api/test_repo_sync.py`
   - **Done when:** `pytest tests/api/test_repo_sync.py` passes (testing 201 snapshot, 404 repo not found, 502/503 GitHub errors).

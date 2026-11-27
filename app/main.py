@@ -20,7 +20,7 @@ from app.github.client import (
     build_github_headers,
 )
 from app.logging_config import setup_logging
-from app.routers import health, repos
+from app.routers import health, repos, sync
 
 logger = logging.getLogger(__name__)
 
@@ -132,6 +132,7 @@ def create_app() -> FastAPI:
 
     app.include_router(health.router)
     app.include_router(repos.router)
+    app.include_router(sync.router)
     return app
 
 
