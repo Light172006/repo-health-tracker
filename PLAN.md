@@ -188,7 +188,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
   - **Done when:** `docker compose build api` succeeds and `docker compose up` starts both db and api cleanly.
   - **Commit message:** `feat: add production dockerfile and full docker compose setup`
 
-- [ ] **Step 28: Automated smoke test script**
+- [x] **Step 28: Automated smoke test script**
   - **Goal:** Write a bash script that executes curl commands against a specified base URL, exercising `/health`, repo registration, sync, get, trend, and deletion.
   - **Files:** `scripts/smoke.sh`
   - **Done when:** `bash scripts/smoke.sh http://localhost:8000` runs successfully against a local or test instance.
