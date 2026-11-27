@@ -166,7 +166,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
   - **Done when:** `pytest tests/api/test_error_matrix.py` passes against all 9 error conditions.
   - **Commit message:** `test: add integration test suite verifying complete architecture error matrix`
 
-- [ ] **Step 25: Tooling configuration and linting/type quality gate**
+- [x] **Step 25: Tooling configuration and linting/type quality gate**
   - **Goal:** Configure strict `ruff` (linter and formatter) and `mypy` (type checker) rules, ensuring the entire codebase complies.
   - **Files:** `pyproject.toml`
   - **Done when:** `ruff check .` and `mypy app` run with 0 errors and 0 warnings.

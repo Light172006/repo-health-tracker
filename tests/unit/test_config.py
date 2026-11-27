@@ -11,7 +11,7 @@ def test_settings_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("SYNC_CONCURRENCY", raising=False)
     monkeypatch.delenv("LOG_LEVEL", raising=False)
 
-    settings = Settings()  # type: ignore[call-arg]
+    settings = Settings()
     assert settings.database_url == "postgresql+asyncpg://user:pass@localhost:5432/test_db"
     assert settings.github_token is None
     assert settings.github_timeout_seconds == 10.0
@@ -26,7 +26,7 @@ def test_settings_custom_values(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("SYNC_CONCURRENCY", "12")
     monkeypatch.setenv("LOG_LEVEL", "DEBUG")
 
-    settings = Settings()  # type: ignore[call-arg]
+    settings = Settings()
     assert settings.github_token == "ghp_secrettoken123"
     assert settings.github_timeout_seconds == 25.5
     assert settings.sync_concurrency == 12
