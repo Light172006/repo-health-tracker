@@ -12,7 +12,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
   - **Done when:** `pip install -e .` (or virtual environment package installation) succeeds and `.env.example` lists all required variables (`DATABASE_URL`, `GITHUB_TOKEN`, `GITHUB_TIMEOUT_SECONDS`, `SYNC_CONCURRENCY`, `LOG_LEVEL`).
   - **Commit message:** `chore: initialize project configuration and dependencies`
 
-- [ ] **Step 2: Local Docker Compose for development**
+- [x] **Step 2: Local Docker Compose for development**
   - **Goal:** Provide a reproducible PostgreSQL 16 service with a health check and persistent volume for local development.
   - **Files:** `docker-compose.yml`
   - **Done when:** `docker compose up -d db` starts the database container and `docker compose ps` reports status `healthy`.
