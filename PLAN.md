@@ -182,7 +182,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
 
 ## Phase 6: Day 6 - Dockerfile, Deployment, Verification Against the Live URL
 
-- [ ] **Step 27: Production Dockerfile and docker-compose service integration**
+- [x] **Step 27: Production Dockerfile and docker-compose service integration**
   - **Goal:** Create a multi-stage non-root production Dockerfile that runs database migrations on startup and starts uvicorn, and update `docker-compose.yml` to build the `api` container.
   - **Files:** `Dockerfile`, `docker-compose.yml`, `.dockerignore`
   - **Done when:** `docker compose build api` succeeds and `docker compose up` starts both db and api cleanly.

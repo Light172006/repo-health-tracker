@@ -17,5 +17,21 @@ services:
       timeout: 5s
       retries: 5
 
+  api:
+    build: .
+    container_name: repo_health_api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@db:5432/repo_health
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      GITHUB_TIMEOUT_SECONDS: ${GITHUB_TIMEOUT_SECONDS:-10}
+      SYNC_CONCURRENCY: ${SYNC_CONCURRENCY:-5}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   postgres_data:
