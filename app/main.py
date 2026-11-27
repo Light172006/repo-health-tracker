@@ -12,7 +12,7 @@ from app.config import get_settings
 from app.db import get_engine
 from app.errors import AppError, ErrorDetail, ErrorResponse
 from app.logging_config import setup_logging
-from app.routers import health
+from app.routers import health, repos
 
 logger = logging.getLogger(__name__)
 
@@ -89,6 +89,7 @@ def create_app() -> FastAPI:
         return JSONResponse(status_code=500, content=body.model_dump())
 
     app.include_router(health.router)
+    app.include_router(repos.router)
     return app
 
 

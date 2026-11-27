@@ -76,7 +76,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
   - **Done when:** `pytest tests/api/test_repo_repository.py` passes against the test database.
   - **Commit message:** `feat: implement repo repository for database access`
 
-- [ ] **Step 12: Repo service and read/delete endpoints**
+- [x] **Step 12: Repo service and read/delete endpoints**
   - **Goal:** Implement `RepoService` read/delete operations and wire `GET /repos`, `GET /repos/{id}`, and `DELETE /repos/{id}`.
   - **Files:** `app/services/repo_service.py`, `app/routers/repos.py`, `tests/api/test_repos_read_delete.py`
   - **Done when:** `pytest tests/api/test_repos_read_delete.py` passes (verifying pagination defaults, 200 repo with latest snapshot, 404 on missing repo, and 204 cascading delete).

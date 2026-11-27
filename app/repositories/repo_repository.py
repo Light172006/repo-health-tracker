@@ -1,7 +1,7 @@
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import Repo
+from app.models import Repo, Snapshot
 
 
 class RepoRepository:
@@ -42,3 +42,13 @@ class RepoRepository:
     async def delete(self, repo: Repo) -> None:
         await self.session.delete(repo)
         await self.session.flush()
+
+    async def get_latest_snapshot(self, repo_id: int) -> Snapshot | None:
+        stmt = (
+            select(Snapshot)
+            .where(Snapshot.repo_id == repo_id)
+            .order_by(Snapshot.taken_at.desc(), Snapshot.id.desc())
+            .limit(1)
+        )
+        result = await self.session.execute(stmt)
+        return result.scalar_one_or_none()
