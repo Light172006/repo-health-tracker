@@ -52,7 +52,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
 
 ## Phase 2: Day 2 - Models, Migrations, CRUD for `/repos`, Validation
 
-- [ ] **Step 8: SQLAlchemy database models**
+- [x] **Step 8: SQLAlchemy database models**
   - **Goal:** Define SQLAlchemy 2.0 declarative models for `repos`, `snapshots`, and `sync_runs` matching ARCHITECTURE.md section 4.
   - **Files:** `app/models.py`
   - **Done when:** `python -c "from app.models import Repo, Snapshot, SyncRun; assert Repo.__tablename__ == 'repos'"` succeeds.
