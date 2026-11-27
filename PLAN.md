@@ -24,7 +24,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
   - **Done when:** `pytest tests/unit/test_config.py` passes for default values, custom env overrides, and missing `DATABASE_URL` failure.
   - **Commit message:** `feat: add settings configuration with pydantic-settings`
 
-- [ ] **Step 4: Structured logging configuration**
+- [x] **Step 4: Structured logging configuration**
   - **Goal:** Set up standard library logging to stdout with verbosity driven by `LOG_LEVEL` and safe redaction of secrets/tokens.
   - **Files:** `app/logging_config.py`
   - **Done when:** `python -c "from app.logging_config import setup_logging; setup_logging('INFO')"` runs cleanly and emits standard log output to stdout.
