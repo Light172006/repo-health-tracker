@@ -58,7 +58,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
   - **Done when:** `python -c "from app.models import Repo, Snapshot, SyncRun; assert Repo.__tablename__ == 'repos'"` succeeds.
   - **Commit message:** `feat: define sqlalchemy models for repos, snapshots, and sync_runs`
 
-- [ ] **Step 9: Alembic migrations setup and initial schema migration**
+- [x] **Step 9: Alembic migrations setup and initial schema migration**
   - **Goal:** Set up Alembic async configuration and generate the initial migration containing all tables, constraints, foreign keys, and indexes.
   - **Files:** `alembic.ini`, `alembic/env.py`, `alembic/script.py.mako`, `alembic/versions/001_initial_schema.py`
   - **Done when:** `alembic upgrade head` runs without error against PostgreSQL, creating `repos`, `snapshots`, and `sync_runs` tables with indexes.
