@@ -81,3 +81,39 @@ class BulkSyncResponse(BaseModel):
     repos_ok: NonNegativeInt
     repos_failed: NonNegativeInt
     results: list[BulkSyncRepoResult]
+
+
+class MetricDelta(BaseModel):
+    start: NonNegativeInt
+    end: NonNegativeInt
+    absolute: int
+    percent: float | None
+
+
+class TrendDeltas(BaseModel):
+    stars: MetricDelta
+    forks: MetricDelta
+    open_issues: MetricDelta
+    open_prs: MetricDelta
+
+
+class ScoreComponent(BaseModel):
+    points: NonNegativeInt
+    max_points: Annotated[int, Field(gt=0)]
+    input_value: float | int | None
+
+
+class HealthScore(BaseModel):
+    total: Annotated[int, Field(ge=0, le=100)]
+    activity_only: bool
+    activity: ScoreComponent
+    issue_pressure: ScoreComponent | None
+    star_momentum: ScoreComponent | None
+
+
+class TrendResponse(BaseModel):
+    insufficient_data: bool
+    days: Annotated[int, Field(ge=1, le=365)]
+    snapshot_count: NonNegativeInt
+    deltas: TrendDeltas | None
+    health_score: HealthScore

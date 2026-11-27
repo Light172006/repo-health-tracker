@@ -138,7 +138,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
   - **Done when:** `pytest tests/api/test_bulk_sync.py` passes (verifying bounded concurrency, partial failures recorded without failing the request, and `sync_runs` tracking).
   - **Commit message:** `feat: implement bulk sync endpoint with bounded concurrency and partial failure handling`
 
-- [ ] **Step 21: Pure function trend math and health score logic**
+- [x] **Step 21: Pure function trend math and health score logic**
   - **Goal:** Implement pure functions for computing delta percentages over a window and the 0-100 health score components (activity, issue pressure, star momentum) with insufficient data handling.
   - **Files:** `app/services/trend_service.py`
   - **Done when:** `python -c "from app.services.trend_service import calculate_trend, calculate_health_score"` succeeds.
