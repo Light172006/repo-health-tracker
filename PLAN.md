@@ -110,7 +110,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
   - **Done when:** `pytest tests/api/test_repos_create.py` passes (testing 201 created with canonical casing, 404 repo not on GitHub, 409 duplicate repo, 422 invalid input).
   - **Commit message:** `feat: implement post repos endpoint with github verification and duplicate detection`
 
-- [ ] **Step 17: Snapshot repository layer**
+- [x] **Step 17: Snapshot repository layer**
   - **Goal:** Implement database access for `snapshots` (create snapshot, get latest snapshot, get snapshots in window).
   - **Files:** `app/repositories/snapshot_repository.py`, `tests/api/test_snapshot_repository.py`
   - **Done when:** `pytest tests/api/test_snapshot_repository.py` passes against PostgreSQL.
