@@ -36,7 +36,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
   - **Done when:** `python -c "from app.db import get_engine, get_session_maker; assert get_engine() is not None"` succeeds.
   - **Commit message:** `feat: add async database engine and session dependency`
 
-- [ ] **Step 6: Custom domain exceptions and error response schema**
+- [x] **Step 6: Custom domain exceptions and error response schema**
   - **Goal:** Define all domain exceptions from the spec and the uniform error response schema `{"error": {"code", "message", "details"}}`.
   - **Files:** `app/errors.py`
   - **Done when:** `python -c "from app.errors import ErrorResponse, RepoNotFound; assert RepoNotFound.code == 'repo_not_found'"` succeeds.
