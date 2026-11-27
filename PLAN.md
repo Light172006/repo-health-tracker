@@ -126,7 +126,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
 
 ## Phase 4: Day 4 - Bulk Sync with Concurrency and Partial Failures, Trend Endpoint, Health Score
 
-- [ ] **Step 19: Sync run repository layer**
+- [x] **Step 19: Sync run repository layer**
   - **Goal:** Implement database access for `sync_runs` table to record sync start, finish, `repos_ok`, and `repos_failed` counts.
   - **Files:** `app/repositories/sync_run_repository.py`
   - **Done when:** `python -c "from app.repositories.sync_run_repository import SyncRunRepository"` succeeds.
