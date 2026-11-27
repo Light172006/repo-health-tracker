@@ -144,7 +144,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
   - **Done when:** `python -c "from app.services.trend_service import calculate_trend, calculate_health_score"` succeeds.
   - **Commit message:** `feat: implement pure functions for trend calculation and health scoring`
 
-- [ ] **Step 22: Unit tests for trend and health score logic**
+- [x] **Step 22: Unit tests for trend and health score logic**
   - **Goal:** Test all trend calculations and health score heuristic thresholds, edge cases (zero baseline issues, negative deltas, exact thresholds, push date windows, < 2 snapshots).
   - **Files:** `tests/unit/test_trend_service.py`
   - **Done when:** `pytest tests/unit/test_trend_service.py` passes.
