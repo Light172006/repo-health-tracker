@@ -98,7 +98,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
   - **Done when:** `pytest tests/unit/test_github_client.py` passes.
   - **Commit message:** `test: add unit tests for github client and pull request count parsing`
 
-- [ ] **Step 15: Wire GitHub client into app lifespan and dependency injection**
+- [x] **Step 15: Wire GitHub client into app lifespan and dependency injection**
   - **Goal:** Manage the `GitHubClient` instance inside FastAPI lifespan (created on startup, closed on shutdown) and provide a dependency for route injection.
   - **Files:** `app/main.py`, `app/dependencies.py`
   - **Done when:** Application starts up and shuts down cleanly, providing a functional `GitHubClient` dependency to routes.
