@@ -18,7 +18,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
   - **Done when:** `docker compose up -d db` starts the database container and `docker compose ps` reports status `healthy`.
   - **Commit message:** `chore: add docker-compose for local postgresql`
 
-- [ ] **Step 3: Application settings and configuration**
+- [x] **Step 3: Application settings and configuration**
   - **Goal:** Load and validate configuration using `pydantic-settings`, failing fast with a clear error if `DATABASE_URL` is missing.
   - **Files:** `app/config.py`, `tests/unit/test_config.py`
   - **Done when:** `pytest tests/unit/test_config.py` passes for default values, custom env overrides, and missing `DATABASE_URL` failure.
