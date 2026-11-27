@@ -92,7 +92,7 @@ This plan breaks the project into small, single-concern steps grouped into phase
   - **Done when:** `python -c "from app.github.client import GitHubClient, GitHubNotFound"` succeeds.
   - **Commit message:** `feat: implement github api client with error handling and retry logic`
 
-- [ ] **Step 14: GitHub client unit tests with respx**
+- [x] **Step 14: GitHub client unit tests with respx**
   - **Goal:** Test GitHub client methods (`fetch_repo`, `fetch_open_prs`, `fetch_stats`) against mocked responses including pagination Link header, missing header, rate limits, and 5xx retries.
   - **Files:** `tests/unit/test_github_client.py`
   - **Done when:** `pytest tests/unit/test_github_client.py` passes.
